@@ -1,0 +1,55 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   Cat.cpp                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: guillaumecools <guillaumecools@student.    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/11/27 17:11:20 by guillaumeco       #+#    #+#             */
+/*   Updated: 2024/11/27 17:11:29 by guillaumeco      ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "Cat.hpp"
+
+Cat::Cat(void) : Animal("Cat")
+{
+        std::cout << "Default constructor of " << this->type << std::endl;
+		this->brain = new Brain;
+}
+
+Cat::Cat(const Cat& other) : Animal("Cat")
+{
+        std::cout << "Copy-Constructor of " << this->type << std::endl;
+		*this = other;
+}
+
+Cat::~Cat(void)
+{
+        std::cout << this->type << " has been destroyed" << std::endl;
+		delete this->brain;
+}
+
+Animal&		Cat::operator=(const Animal& other)
+{
+	const Cat	*pOther;
+
+	pOther= dynamic_cast<const Cat *>(&other);
+	if (pOther)
+	{
+		this->type = pOther->type;
+		*this->brain = *pOther->brain;
+	}
+
+	return (*this);
+}
+
+void    Cat::makeSound(void) const
+{
+        std::cout << "* Meow! *" << std::endl;
+}
+
+Brain*	Cat::getBrain(void) const
+{
+	return (this->brain);
+}
